@@ -1,0 +1,58 @@
+body{
+  background-image: url("images/f79afa5174547b034c98c3f764091cd6.gif");
+  
+  color: #f2f2f2;
+}
+
+.big-title{
+    min-height: 40vh;
+    padding: 3rem 1rem;
+}
+
+/* Heading font */
+h1{
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    color:#8B1E1E;
+}
+
+.title-card{
+    background: #0fb60c;
+    backdrop-filter: blur(10px);
+    border: 5px outset #7B4ACF;
+    filter: saturate(5.0);
+    filter: contrast(1.6);
+}
+
+.title-card{
+    animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes floaty{
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.cool-title{
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.cool-title::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, #C2B280 30%, transparent 100%);
+    transform: translateX(-120%);
+    animation: shine 2.6s ease-in-out infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+@keyframes shine{
+    0% { transform: translateX(-120%); }
+    60% { transform: translateX(120%); }
+    100% { transform: translateX(120%); }
+}
+

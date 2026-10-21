@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who has the most injury prone NFL stadium | Your Name</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <header class="side">
+    <a class="brand" href="index.html">Your Name</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Who has the most injury prone NFL stadium</h1>
+    <p>Players get hurt in every NFL stadium, but some stadiums may be harder on players than others. This is an analysis of which stadiums
+      may be more likely to injure players, and what these stadiums might have in common. This can show what teams can do to their stadiums to make
+      teams less injury prone and therefore more successful over the course of a season. I used public data from the 2010 through 2025 seasons and analyzed with Python.
+    </p>
+
+    <h2>How I measured it</h2>
+    <ul>
+      <li>The data is game schedules and weekly injury reports from nflverse, for the 2010 to 2025 seasons.</li>
+      <li>I used regular-season games only. Playoff games were left out because their week numbers overlap with the regular season.</li>
+      <li>Only players listed as Out or Doubtful counted, since those are the players likely to miss a game. Questionable, Probable and unlisted players were removed.</li>
+      <li>Illness and non-injury reasons, like personal matters, coach's decisions, COVID and suspensions, were removed, along with a few rows with bad data.</li>
+      <li>I grouped injuries into four body regions based on the injury name: lower body, upper body, head and neck, and core.</li>
+      <li>Severity is a rough guess based on how many weeks in a row a player was listed: one week is minor, two to three is moderate, and four or more is major.</li>
+      <li>The report doesn't say where a player got hurt, so I linked each injury to the stadium of that team's previous game, which is the most likely place. Injuries first listed in week 1 were dropped, since they come from the offseason or preseason and not from a regular-season game.</li>
+      <li>To compare stadiums fairly, I used injuries per 100 team-games. A team-game is one team playing one game, so every game counts twice, once for each team, and injuries to either team are linked to that stadium. Each team's last game of the season was left out, because there is no later report to show its injuries.</li>
+      <li>Only stadiums with at least 40 team-games are ranked. International games, like the ones in London and Mexico City, were kept out of the main ranking because each venue hosted so few games, so those will be looked at separately</li>
+    </ul>
+
+        <h2>Which stadiums had the most injuries</h2>
+    <figure>
+      <img src="images/top_stadiums.png" alt="Bar chart of the ten NFL stadiums with the most injuries per 100 team-games, with a dashed line marking the average across all stadiums">
+      <figcaption>Injury episodes per 100 team-games, 2010 to 2025. The dashed line is the average across all ranked stadiums.</figcaption>
+    </figure>
+    <p>MetLife Stadium ranked first. The Giants and Jets both play there, so it has more games in the data than any other stadium, which makes its number more reliable than most. Many of the stadiums in the middle of the ranking are close together, so I wouldn't read much into their exact order.</p>
+ 
+    <h2>What kinds of injuries</h2>
+    <figure>
+      <img src="images/top_stadiums_by_region.png" alt="Stacked bar chart splitting the injuries at the top ten stadiums into lower body, upper body, head and neck, and core">
+      <figcaption>The same ten stadiums, split by the part of the body injured.</figcaption>
+    </figure>
+    <p>Lower-body injuries, like knees, ankles and hamstrings, make up roughly two thirds of the total at every stadium. That's because they cover many more types of injury than the other groups, so the differences between stadiums show up more in the smaller categories.</p>
+ 
+    <h2>What this can't tell us</h2>
+    <ul>
+      <li>The link between an injury and a stadium is an estimate. A player could have been hurt in practice or in an earlier game.</li>
+      <li>Teams differ in how often they list players on the injury report, so a stadium's number partly reflects its home team.</li>
+      <li>Players on injured reserve stop appearing in the weekly reports, so long injuries are probably undercounted.</li>
+      <li>Severity is a rough guess based on how many weeks in a row a player was listed.</li>
+    </ul>
+ 
+    <h2>What's next</h2>
+    <p>Next I want to check whether the playing surface (grass or turf) and the roof (indoor or outdoor) explain the differences better than the stadiums themselves do.</p>
+
+  </main>
+
+</div>
+</body>
+</html>
